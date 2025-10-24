@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Marks</h2>
+<div class="row mt-3">
+    <div class="col-md-4">
+        <h5>Add Marks</h5>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn btn-success">Submit</button>
+        </form>
+    </div>
+    <div class="col-md-8">
+        <h5>All Marks</h5>
+        <table class="table table-striped mt-2">
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Exam</th>
+                    <th>Marks</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for mark in marks %}
+                <tr>
+                    <td>{{ mark.student.user.get_full_name }}</td>
+                    <td>{{ mark.exam.name }}</td>
+                    <td>{{ mark.marks }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="text-center">No records found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
